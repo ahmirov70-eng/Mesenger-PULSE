@@ -1,0 +1,305 @@
+@import "tailwindcss";
+
+@theme {
+  --color-dark-bg: #0b0b0b;
+  --color-dark-card: #121212;
+  --color-dark-surface: #1a1a1a;
+  --color-dark-border: rgba(255, 255, 255, 0.08);
+
+  --color-text-main: #ffffff;
+  --color-text-dim: #9ca3af;
+
+  --color-accent-primary: #10b981;
+  --color-accent-secondary: #8b5cf6;
+  --color-accent-gradient-start: #10b981;
+  --color-accent-gradient-end: #0ea5e9;
+
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --animate-fade-in: fade-in 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-slide-up: slide-up 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-scale-in: scale-in 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-pulse-slow: pulse-slow 3s infinite ease-in-out;
+
+  @keyframes fade-in {
+    0% {
+      opacity: 0;
+    }
+
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slide-up {
+    0% {
+      transform: translateY(30px);
+      opacity: 0;
+    }
+
+    100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes scale-in {
+    0% {
+      transform: scale(0.95);
+      opacity: 0;
+    }
+
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  @keyframes pulse-slow {
+
+    0%,
+    100% {
+      opacity: 0.5;
+    }
+
+    50% {
+      opacity: 0.8;
+    }
+  }
+}
+
+.light-theme {
+  /* Telegram-style: clean white sidebar, sage-green chat */
+  --color-dark-bg: #FFFFFF;
+  --color-dark-card: #F4F4F5;
+  --color-dark-surface: #EAEAEA;
+  --color-dark-border: rgba(0, 0, 0, 0.08);
+
+  --color-text-main: #000000;
+  --color-text-dim: #707579;
+
+  /* Telegram green accent */
+  --color-accent-primary: #2CA5E0;
+  --color-accent-secondary: #179CDE;
+  --color-accent-gradient-start: #2CA5E0;
+  --color-accent-gradient-end: #179CDE;
+
+  /* Override emerald → Telegram blue */
+  --color-emerald-400: #2CA5E0;
+  --color-emerald-500: #2CA5E0;
+  --color-emerald-600: #179CDE;
+  --color-emerald-700: #0F7AB8;
+
+  /* Readable grays on white */
+  --color-gray-100: #111111;
+  --color-gray-200: #333333;
+  --color-gray-300: #555555;
+  --color-gray-400: #707579;
+  --color-gray-500: #999999;
+}
+
+/* Override hardcoded dark hex backgrounds */
+.light-theme [class*="bg-[#1c242c]"],
+.light-theme [class*="bg-[#161d24]"],
+.light-theme [class*="bg-[#161b22]"],
+.light-theme [class*="bg-[#0b0d0f]"],
+.light-theme [class*="bg-[#242f3d]"] {
+  background-color: #FFFFFF !important;
+}
+
+/* Modal and overlay backdrop */
+.light-theme [class*="bg-black/50"],
+.light-theme [class*="bg-black/30"] {
+  background-color: rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Text colors for readability */
+.light-theme [class*="text-gray-400"],
+.light-theme [class*="text-gray-500"],
+.light-theme [class*="text-gray-600"] {
+  color: #707579 !important;
+}
+
+.light-theme [class*="text-white"] {
+  color: #000000 !important;
+}
+
+/* Fix background pattern blending in light mode to prevent gray washout */
+.light-theme .mix-blend-overlay {
+  mix-blend-mode: multiply !important;
+  opacity: 0.04 !important;
+}
+
+/* Telegram-style shadows in light mode */
+.light-theme .shadow-2xl {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08), 0 1px 4px rgba(0, 0, 0, 0.06) !important;
+}
+
+/* Active chat highlight: telegram blue */
+.light-theme .active-chat-premium {
+  background: linear-gradient(90deg, rgba(44, 165, 224, 0.12) 0%, transparent 100%) !important;
+  border-left: 3px solid #2CA5E0 !important;
+}
+
+/* Base Styles */
+@layer base {
+  body {
+    @apply bg-dark-bg text-text-main overflow-hidden antialiased;
+    font-family: "Inter", system-ui, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    font-weight: 700;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  #root {
+    @apply h-screen w-screen relative flex overflow-hidden;
+  }
+}
+
+/* Premium Utilities */
+@layer utilities {
+  .glass {
+    @apply bg-dark-bg/40 backdrop-blur-xl border-dark-border;
+  }
+
+  .glass-heavy {
+    @apply bg-dark-card/80 backdrop-blur-2xl border-dark-border;
+  }
+
+  .glass-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 100%);
+    @apply backdrop-blur-lg border border-white/10;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-emerald-400 to-cyan-500 bg-clip-text text-transparent;
+  }
+
+  .border-glow {
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.1);
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-white/10 rounded-full transition-colors hover:bg-white/20;
+}
+
+/* Selection */
+::selection {
+  @apply bg-emerald-500/30 text-white;
+}
+
+/* Global Transitions */
+* {
+  @apply transition-colors duration-200;
+}
+
+/* Custom Component Shims */
+.active-chat-premium {
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.1) 0%, transparent 100%);
+  border-left: 3px solid #10b981;
+}
+
+/* Chat background gradient (dark mode default) */
+.chat-bg-gradient {
+  background: linear-gradient(to bottom, rgba(11, 13, 15, 0.5) 0%, rgba(6, 78, 59, 0.05) 100%);
+}
+
+/* Light mode: Telegram-style sage-green chat background */
+.light-theme .chat-bg-gradient {
+  background: #D4EAC1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 5 Q35 15 30 25 Q25 15 30 5Z M10 20 Q20 25 15 35 Q10 25 10 20Z M50 20 Q40 25 45 35 Q50 25 50 20Z M20 45 Q30 40 35 50 Q25 55 20 45Z' fill='%23C5E0AE' opacity='0.4'/%3E%3C/svg%3E");
+}
+
+.light-theme .chat-bg-pattern {
+  opacity: 0.025;
+  filter: invert(1);
+}
+
+/* Light mode message bubbles (Telegram style) */
+/* Outgoing messages: light green */
+.light-theme [class*="bg-emerald-600"] {
+  background-color: #EAFFD0 !important;
+  color: #000000 !important;
+}
+
+/* Incoming messages: white */
+.light-theme [class*="bg-dark-card"] {
+  background-color: #FFFFFF !important;
+  color: #000000 !important;
+}
+
+/* Scrollbar for light mode */
+.light-theme ::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Input area in light mode */
+.light-theme [class*="bg-dark-card/95"] {
+  background-color: rgba(255, 255, 255, 0.97) !important;
+  border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Header in light mode */
+.light-theme [class*="bg-dark-card/90"] {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  border-bottom-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Input & Select Styling */
+select option {
+  background-color: #1c242c;
+  color: #e5e7eb;
+  padding: 8px;
+}
+
+/* Smooth image loading */
+img {
+  transition: opacity 0.3s ease;
+}
+
+/* Focus ring override */
+input:focus,
+select:focus,
+textarea:focus,
+button:focus-visible {
+  outline: none;
+}
+
+/* Custom Scrollbar Utility */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
